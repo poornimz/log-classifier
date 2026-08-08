@@ -22,7 +22,19 @@ If you have Docker installed, you can run the backend without installing Python 
    `docker build -t log-classifier-backend .`
 2. Run the container:
    `docker run -p 8000:8000 --env-file .env log-classifier-backend`
-   
+
+### 🧪 Sample Test Cases
+You can test the hybrid logic using these examples in the live app:
+
+| Log Message | Expected Result | Logic Used |
+| :--- | :--- | :--- |
+| `unauthorized login attempt` | **Security Alert** | **Regex** (Fast/Free) |
+| `disk full on server 01` | **Resource Usage** | **Regex** (Fast/Free) |
+| `system crash on server 40` | **Critical System Failure** | **ML Model** (Local/Cheap) |
+| `database connection timed out` | **Database Error** | **ML Model** (Local/Cheap) |
+| `App lagging during checkout...` | **Detailed Explanation** | **LLM** (Intelligent/Cloud) |
+
+
 ## 💻 Local Installation
 1. Clone the repository:
    ```bash
