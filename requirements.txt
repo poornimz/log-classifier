@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+streamlit
+pandas
+scikit-learn
+groq
+python-dotenv
+requests
+numpy<2
+numexpr
