@@ -1,0 +1,29 @@
+# 🛡️ Hybrid Log Classifier (Fullstack AI Application)
+
+This project implements a high-performance, cost-effective hybrid text classification system for programming logs. It follows a tiered logic architecture to ensure speed and minimize API costs.
+
+## 🧠 Logic Flow
+1. **Regex Layer:** High-speed pattern matching for known issues (Security alerts, Resource usage).
+2. **Statistical ML Layer:** A local Scikit-Learn model handles common patterns with >80% confidence.
+3. **LLM Layer:** Only if the first two layers fail, the log is sent to **Deepseek-R1** (via Groq Cloud) for intelligent reasoning.
+
+## 🛠️ Tech Stack
+- **Backend:** FastAPI (Python) - High performance API
+- **Frontend:** Streamlit - Interactive Dashboard
+- **LLM:** Groq Cloud (Deepseek-R1-distill-llama-70b)
+- **Deployment:** Render (Backend), Streamlit Cloud (Frontend)
+
+## 🐳 Containerization
+This project is fully containerized using **Docker**. This ensures that the application runs identically on any environment (Local, AWS, Azure, or Render).
+
+### Running with Docker (Local)
+If you have Docker installed, you can run the backend without installing Python manually:
+1. Build the image: 
+   `docker build -t log-classifier-backend .`
+2. Run the container:
+   `docker run -p 8000:8000 --env-file .env log-classifier-backend`
+   
+## 💻 Local Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/poornimz/log-classifier.git
